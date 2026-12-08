@@ -22,13 +22,14 @@ export default route(async (req, res) => {
   const name = clean(body.name, 100);
   const email = clean(body.email, 200);
   const phone = clean(body.phone, 30);
+  const occasion = clean(body.occasion, 200);
   const message = clean(body.message, 3000);
   if (name.length < 2) throw new HttpError(400, "Please enter your name.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HttpError(400, "Please enter a valid email address.");
   if (phone.replace(/\D/g, "").length < 8) throw new HttpError(400, "Please enter a valid contact number.");
   if (message.length < 10) throw new HttpError(400, "Please tell us a little more in your message.");
 
-  const enquiry: Enquiry = { id: crypto.randomUUID(), name, email, phone, message, submittedAt: Date.now() };
+  const enquiry: Enquiry = { id: crypto.randomUUID(), name, email, phone, ...(occasion ? { occasion } : {}), message, submittedAt: Date.now() };
   const existing = (await store.get<Enquiry[]>("cg:enquiries")) ?? [];
   await store.set("cg:enquiries", [enquiry, ...existing].slice(0, MAX_ENQUIRIES));
   await sendEnquiryEmail(enquiry);

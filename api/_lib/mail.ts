@@ -15,10 +15,11 @@ export async function sendEnquiryEmail(e: Enquiry): Promise<boolean> {
     <h2 style="margin:0 0 12px">New enquiry from ${esc(e.name)}</h2>
     <p style="margin:4px 0"><b>Email:</b> ${esc(e.email)}</p>
     <p style="margin:4px 0"><b>Phone:</b> ${esc(e.phone)}</p>
+    ${e.occasion ? `<p style="margin:4px 0"><b>Occasion / date:</b> ${esc(e.occasion)}</p>` : ""}
     <p style="margin:16px 0 4px"><b>Message</b></p>
     <p style="white-space:pre-wrap;margin:0;padding:12px;background:#f5f1ec;border-radius:6px">${esc(e.message)}</p>
   </div>`;
-  const text = `New enquiry from ${e.name}\nEmail: ${e.email}\nPhone: ${e.phone}\n\n${e.message}`;
+  const text = `New enquiry from ${e.name}\nEmail: ${e.email}\nPhone: ${e.phone}\n${e.occasion ? `Occasion / date: ${e.occasion}\n` : ""}\n${e.message}`;
   try {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",

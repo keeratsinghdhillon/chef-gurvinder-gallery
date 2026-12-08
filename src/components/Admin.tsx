@@ -108,7 +108,7 @@ export function AdminPanel({ hiddenCount, onUploaded, onRestored, onLogout, noti
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {TAGS.map((t) => (
               <label key={t} className="flex cursor-pointer items-center gap-2 text-sm">
-                <input type="checkbox" className="accent-[hsl(var(--primary))]" checked={tags.includes(t)} onChange={() => toggle(t)} /> {t}
+                <input type="checkbox" className="accent-[var(--primary)]" checked={tags.includes(t)} onChange={() => toggle(t)} /> {t}
               </label>
             ))}
           </div>
@@ -161,7 +161,7 @@ function EnquiriesPanel({ notify }: { notify: Notify }) {
           ) : (
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="text-xs uppercase tracking-widest text-muted-foreground">
-                <tr><th className="p-4">Received</th><th className="p-4">Name</th><th className="p-4">Contact</th><th className="p-4">Message</th><th className="p-4" /></tr>
+                <tr><th className="p-4">Received</th><th className="p-4">Name</th><th className="p-4">Contact</th><th className="p-4">Occasion / message</th><th className="p-4" /></tr>
               </thead>
               <tbody>
                 {list.map((e) => (
@@ -169,7 +169,7 @@ function EnquiriesPanel({ notify }: { notify: Notify }) {
                     <td className="whitespace-nowrap p-4 text-muted-foreground">{new Date(e.submittedAt).toLocaleString()}</td>
                     <td className="p-4 font-medium">{e.name}</td>
                     <td className="p-4"><a className="text-primary hover:underline" href={`mailto:${e.email}`}>{e.email}</a><br /><a className="text-muted-foreground hover:underline" href={`tel:${e.phone}`}>{e.phone}</a></td>
-                    <td className="max-w-sm whitespace-pre-wrap p-4 text-foreground/80">{e.message}</td>
+                    <td className="max-w-sm whitespace-pre-wrap p-4 text-foreground/80">{e.occasion && <span className="mb-1 block font-medium text-foreground">{e.occasion}</span>}{e.message}</td>
                     <td className="p-4 text-right">
                       <button onClick={() => remove(e.id)} onBlur={() => setConfirming(null)} aria-label={`Delete enquiry from ${e.name}`} className={`inline-flex items-center gap-1 text-xs ${confirming === e.id ? "text-destructive" : "text-muted-foreground hover:text-destructive"}`}>
                         <Trash2 size={16} /> {confirming === e.id ? "Confirm?" : ""}
