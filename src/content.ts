@@ -13,8 +13,7 @@ export const CONTENT = {
   enquiryIntro: "Tell us what you are planning. Your message goes straight to Chef Gurvinder’s team.",
   whatsapp: [
     { label: "+91 82880 62636", href: "https://wa.me/918288062636", tel: "+918288062636" },
-    { label: "+91 98106 42310", href: "https://wa.me/919810642310", tel: "+919810642310" },
   ],
   linkedin: "https://www.linkedin.com/in/chefgurvinder/",
-  email: "chefgurvinder9@gmail.com",
+  email: "chefgurvinder99@gmail.com",
 };

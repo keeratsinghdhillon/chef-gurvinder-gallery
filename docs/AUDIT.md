@@ -13,7 +13,7 @@
 | 9 | Data pass | VERIFIED: admin endpoints return 401 without a valid cookie; cross-origin login blocked; tampered cookie rejected. No Supabase in this project |
 | 10 | Mobile pass | PARTIAL: 390px viewport, no horizontal overflow, targets ≥ 32px (now ≥ 44px). UNTESTED on a real phone / throttled network |
 | 11 | Placeholder sweep | VERIFIED: no lorem, no `#` links, default favicon replaced. Known gaps listed in BRIEF.md |
-| 12 | Consistency | NOT CONSISTENT YET: two emails and two phone sets exist across old materials — owner to confirm |
+| 12 | Consistency | VERIFIED: one email (chefgurvinder99@gmail.com) and one phone (+91 82880 62636) across the site, JSON-LD and docs |
 
 ## Scorecard (evidence required; nothing scored 10)
 | Area | Score | Evidence / fix list |
@@ -27,4 +27,4 @@
 | Performance | 7 | JS 135 kB gzip, images lazy; Lighthouse not run |
 | Security & data | 8 | Signed cookie, rate limits, honeypot; privacy notice/retention missing |
 | Discoverability | 8 | Static copy + JSON-LD + OG; needs `SITE_URL` or Vercel domain at build |
-| Consistency & identity | 6 | Contact details conflict; weak signature element |
+| Consistency & identity | 7 | Contact details now consistent; signature element still weak |

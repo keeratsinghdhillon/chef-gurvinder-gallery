@@ -26,8 +26,9 @@ Plain, factual, first person avoided (site speaks about "Chef Gurvinder" / "his 
 |---|---|
 | 106 dish photos | REAL (from the old site). Category tags: **unverified** — the old site assigned them in a repeating pattern; owner should re-tag in admin |
 | Chef portrait, logo | REAL |
-| Phone numbers (82880 62636, 98106 42310), LinkedIn | REAL (old site). Original brief listed 86997 50263 — **owner to confirm** |
-| Email shown publicly | `chefgurvinder9@gmail.com` (original brief). Admin login uses `chefgurvinder99@gmail.com` — **owner to confirm which is public** |
+| Phone / WhatsApp | **CONFIRMED by owner: +91 82880 62636 only** |
+| LinkedIn | REAL (old site) |
+| Email (public and admin login) | **CONFIRMED by owner: chefgurvinder99@gmail.com** |
 | Testimonials, client names, stats, awards, prices | **None exist. None shown.** Do not add without a named, consented source |
 | Plain-language explanation of "precision nutritional logistics" | **Missing.** The term appears in About with no explanation; owner to supply one sentence |
 | Real alt text describing each dish | **Missing.** Alt text is "Dish N, categories". Owner (or a helper) can add captions later |
